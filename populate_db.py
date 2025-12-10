@@ -53,5 +53,5 @@ def populate_db():
             priority=random.choice(['H', 'M', 'L']),
             notes=fake.paragraph()
         )
-    print("Populated TaskDetails for all tasks.")
-    print("Module-8")
+    # print("Populated TaskDetails for all tasks.")
+    # print("Module-8")

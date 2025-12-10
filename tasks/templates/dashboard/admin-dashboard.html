@@ -1,5 +1,8 @@
-{% extends "dashboard/dashboard.html" %}
-{% block title %}Manager_Dashboard{% endblock title %}
+{% extends "dashboard/dashboard.html" %} 
+
+{% block title %} Manager_Dashboard {% endblock title %} 
+
+
 {% block tasks %}
 <!-- TASK TABLE -->
 <section class="grid rounded-xl gap-4">
@@ -16,129 +19,43 @@
     </div>
     <!-- TASK-ITEM -->
     <!-- Task-1 -->
+    {% for task in tasks %}
     <div class="divide-y divide-gray-100">
       <div class="grid grid-cols-4 p-4 gap-4 items-center">
         <div class="flex items-center gap-2">
           <div class="w-2 h-2 bg-green-500 rounded-full"></div>
           <div>
-            <span> Test Low Task </span>
+            <span> {{task.title}} </span>
+            <a href='{% url "update-task" task.id %}' class="px-2 py-1 bg-green-500" > Edit </a>
+            <form action='{% url "delete-task" task.id %}' method="POST">
+              {% csrf_token %}
+              <button type='submit' class="px-2 py-1 bg-red-500" > Delete </button>
+            </form>
+            
           </div>
         </div>
         <div>
           <span class="px-3 py-2 rounded-full bg-blue-200 text-blue-600 text-sm"
-            >Low</span
+            >{{task.details.get_priority_display}}</span
           >
         </div>
         <div>
           <div class="flex -space-x-2">
+            {% for emp in task.assigned_to.all %}
             <div
               class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white tx-sm border-2 border-white"
             >
-              CA
+              {{emp.name|slice:':1'}}
             </div>
-            <div
-              class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              MA
-            </div>
-            <div
-              class="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              BA
-            </div>
+            {% endfor %}
           </div>
         </div>
         <div>
-          <span class="text-grey-500">9 Month ago</span>
+          <span class="text-grey-500">{{task.created_at|timesince}}</span>
         </div>
       </div>
     </div>
-    <!-- Task-2 -->
-    <div class="divide-y divide-gray-100">
-      <div class="grid grid-cols-4 p-4 gap-4 items-center">
-        <div class="flex items-center gap-2">
-          <div class="w-2 h-2 bg-green-500 rounded-full"></div>
-          <div>
-            <span> Test Task </span>
-          </div>
-        </div>
-        <div>
-          <span class="px-3 py-2 rounded-full bg-gray-200 text-gray-600 text-sm"
-            >Normal</span
-          >
-        </div>
-        <div>
-          <div class="flex -space-x-2">
-            <div
-              class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              SA
-            </div>
-            <div
-              class="w-8 h-8 rounded-full bg-purple-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              NA
-            </div>
-            <div
-              class="w-8 h-8 rounded-full bg-green-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              TA
-            </div>
-            <div
-              class="w-8 h-8 rounded-full bg-red-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              MA
-            </div>
-          </div>
-        </div>
-        <div>
-          <span class="text-grey-500">11 Month ago</span>
-        </div>
-      </div>
-    </div>
-    <!-- Task-3 -->
-    <div class="divide-y divide-gray-100">
-      <div class="grid grid-cols-4 p-4 gap-4 items-center">
-        <div class="flex items-center gap-2">
-          <div class="w-2 h-2 bg-green-500 rounded-full"></div>
-          <div>
-            <span> Live Task </span>
-          </div>
-        </div>
-        <div>
-          <span class="px-3 py-2 rounded-full bg-red-200 text-red-600 text-sm"
-            >High</span
-          >
-        </div>
-        <div>
-          <div class="flex -space-x-2">
-            <div
-              class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              HA
-            </div>
-            <div
-              class="w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              WA
-            </div>
-            <div
-              class="w-8 h-8 rounded-full bg-yellow-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              BA
-            </div>
-            <div
-              class="w-8 h-8 rounded-full bg-indigo-500 flex items-center justify-center text-white tx-sm border-2 border-white"
-            >
-              GA
-            </div>
-          </div>
-        </div>
-        <div>
-          <span class="text-grey-500">8 Month ago</span>
-        </div>
-      </div>
-    </div>
+    {% endfor %}
   </div>
 </section>
 

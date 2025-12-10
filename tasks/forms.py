@@ -21,13 +21,33 @@ class FormMixin:
       default_classes='border border-gray-300 rounded-md shadow-sm'
      
       def apply_styled_widgets(self):
-            for field_name,field in self.fields.items():
-                  # Jodi feild er widget TextInput hy taile same style dibe.
-                  if isinstance(field.widget,forms.TextInput): 
-                        field.widget.attrs.update({
-                              'class':self.default_classes,
-                              'placeholder':f'Enter {field.label.lower()}'
-                        })
+        for field_name, field in self.fields.items():
+            if isinstance(field.widget, forms.TextInput):
+                field.widget.attrs.update({
+                    'class': self.default_classes,
+                    'placeholder': f"Enter {field.label.lower()}"
+                })
+            elif isinstance(field.widget, forms.Textarea):
+                field.widget.attrs.update({
+                    'class': f"{self.default_classes} resize-none",
+                    'placeholder':  f"Enter {field.label.lower()}",
+                    'rows': 5
+                })
+            elif isinstance(field.widget, forms.SelectDateWidget):
+                print("Inside Date")
+                field.widget.attrs.update({
+                    "class": "border-2 border-gray-300 p-3 rounded-lg shadow-sm focus:outline-none focus:border-rose-500 focus:ring-rose-500"
+                })
+            elif isinstance(field.widget, forms.CheckboxSelectMultiple):
+                print("Inside checkbox")
+                field.widget.attrs.update({
+                    'class': "space-y-2"
+                })
+            else:
+                print("Inside else")
+                field.widget.attrs.update({
+                    'class': self.default_classes
+                })
 
 
 # djago model form
@@ -54,4 +74,12 @@ class TaskModelForm(FormMixin,forms.ModelForm):
       def __init__(self,*args,**kargs):
             super().__init__(*args,**kargs)
             self.apply_styled_widgets()
-            # this is module-6
+
+class TaskDetailModelForm(FormMixin,forms.ModelForm):
+      class Meta:
+            model=TaskDetail
+            fields=['priority','notes']
+
+      def __init__(self,*arg,**kwarg):
+            super().__init__(*arg,**kwarg)
+            self.apply_styled_widgets()      

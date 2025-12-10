@@ -8,13 +8,21 @@
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
 </head>
 <body>
-    <div class="w-1/2 mx-auto mt-10">
-        <form method="post">
-        {% csrf_token %}
-        {{ frm.as_p}}
-        <button type="submit" class="bg-red-500 rounded-sm px-5">Submit</button>
+    <div class="w-1/2 mx-auto mt-8">
+        <div>
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="px-2 py-1 {% if message.tags == 'success' %}bg-green-500{% endif %} ">{{message}}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+        <form method="POST">
+            
+            {% csrf_token %}
+            {{ task_form }}
+            {{ task_detail_form }}
+            <button type="submit" class="mb-5 bg-rose-600 px-3 py-2 text-white mt-2 rounded-md">Submit</button>
         </form>
     </div>
-    
 </body>
 </html>
